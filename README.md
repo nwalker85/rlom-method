@@ -21,32 +21,7 @@ The **Ravenhelm Linear Operating Method (RLOM)** is the first *dōmbōc* ("what 
 - An **honest four-tier adoption ladder** (Free, Basic, Business, Enterprise) that runs ten of fourteen chapters on Linear Free and upgrades only when concrete operational ceilings are hit.
 
 ```text
-                  THE RAVENHELM OPERATIONS METHODOLOGY
-             (The Sovereign Engineering Trilogy: RLOM · RDOM · RROM)
-
-   ┌────────────────────────────────────────────────────────────────────────┐
-   │ Book I: RLOM - Ravenhelm Linear Operating Method (The Work Graph)      │
-   │    Governs: The Work Graph, Demand Intake, Validation Gates, Reporting │
-   │    Axiom: "Merged != Built != Running; evidence beats assertion."      │
-   │    Status: v1.0.4 · 29 Principles (P-1..P-29)                          │
-   └───────────────────────────────────┬────────────────────────────────────┘
-                                       │
-                                       ▼ (Issues dispatched to engineering)
-   ┌────────────────────────────────────────────────────────────────────────┐
-   │ Book II: RDOM - Ravenhelm Development Operations Methodology           │
-   │    Governs: Topological Waves, Concurrency, Agent Slices, TDD, EAT     │
-   │    Axiom: "Wave N+1 never opens on a promise; only on verified green." │
-   │    Foundation: The Ehwaz Doctrine (ᛖ), Critical Chain, Six Sigma, JIT  │
-   │    Status: v1.0.0 · 24 Principles (DP-1..DP-24)                        │
-   └───────────────────────────────────┬────────────────────────────────────┘
-                                       │
-                                       ▼ (Merged code ready for compilation)
-   ┌────────────────────────────────────────────────────────────────────────┐
-   │ Book III: RROM - Ravenhelm Release Operations Methodology              │
-   │    Governs: Build Once, Artifact Custody, Multi-Surface Rails, GitOps  │
-   │    Axiom: "Builds are the unit; releases are names."                   │
-   │    Status: v1.0.0 · 18 Principles (RP-1..RP-18)                        │
-   └────────────────────────────────────────────────────────────────────────┘
+RLOM (intent) ──► RDOM (execution) ──► RROM (custody)
 ```
 
 ## Who This Is For
@@ -56,6 +31,14 @@ The primary reader is a single **PM Operator (product manager, technical lead, o
 *Running an operations, PMO, or internal Center-of-Excellence team?* See [Appendix A](docs/chapters/appendix-a-operations-team.md) for the demand-side intake variant.
 
 ---
+
+## Start in 30 Minutes
+
+1. **Read Chapter 1** (~10 min). The workspace-rot confession, and why a clean model still decays without maintenance.
+2. **Read Chapter 2** (~8 min). The seven layers, in order.
+3. **Audit your own workspace** (~10 min). Open Linear and count: custom workflow states, labels, and projects with no health status. Write the three numbers down.
+4. **Find your blind spot** (~2 min). Ask which of the 45 active projects would survive a "merged is not running" check. If you cannot answer, start with Chapter 10.
+5. **Install on Free.** Tier 1 needs no paid plan: read Chapter 6 and follow it for a week before buying anything.
 
 ## Start Reading
 
@@ -79,15 +62,6 @@ The book is organized into **14 chapters plus an Operations-Team appendix** (42,
 | 14 | [The Assessment: Auditing Presence vs. Absence](docs/chapters/14-the-assessment.md) | Auditing what a workspace fails to report when a lane stalls | 2,324 |
 | App. A | [Appendix A: The Operations-Team Variant](docs/chapters/appendix-a-operations-team.md) | Running non-code operations, vendor evaluations, and incident ledgers on the spine | 3,287 |
 
-### Recommended Reading Paths
-
-- **Install Monday (Linear Free):** Read [01](docs/chapters/01-what-this-is.md) -> [02](docs/chapters/02-seven-layers.md) -> [04](docs/chapters/04-operator-role.md) -> [05](docs/chapters/05-operating-surface.md) -> [06](docs/chapters/06-tier-1-free.md) -> [10](docs/chapters/10-workflow-canon.md) -> [13](docs/chapters/13-reporting-up.md). Skim [03](docs/chapters/03-numbered-principles.md).
-- **Deepening Existing Practice:** Read [03](docs/chapters/03-numbered-principles.md) -> [10](docs/chapters/10-workflow-canon.md) -> [11](docs/chapters/11-cycles-roadmaps-cadence.md) -> [12](docs/chapters/12-code-host-integration.md) -> [13](docs/chapters/13-reporting-up.md).
-- **Evaluating Plan Upgrades or AI Agents:** Read [08](docs/chapters/08-tier-3-business.md) and [09](docs/chapters/09-tier-4-enterprise.md).
-- **Leadership / Executive:** Read [01](docs/chapters/01-what-this-is.md) -> [13](docs/chapters/13-reporting-up.md) -> [14](docs/chapters/14-the-assessment.md).
-
----
-
 ## Operating Model at a Glance
 
 The Method is built around five foundational concepts:
@@ -101,31 +75,6 @@ The Method is built around five foundational concepts:
 ---
 
 ## Repository Structure
-
-```text
-.
-├── docs/
-│   ├── chapters/          # The 14-chapter manuscript + Appendix A
-│   ├── _shared/           # Authoring spec and canonical principle scaffold
-│   │   ├── CONTEXT.md     # Voice rules, style mechanics, and rubric
-│   │   └── PRINCIPLES.md  # Canonical P-1..P-29 scaffold
-│   └── architecture/      # Decision records and repository structure
-│       ├── decisions/     # ADRs for doctrine evolution (e.g. ADR-0001 SemVer)
-│       └── repo-structure.md # Conformance to Tier-2 Repository Standard
-├── scripts/
-│   ├── compile.sh         # Generates the single-file Markdown edition
-│   └── build-pdf.py       # Compiles Light and Dark PDF editions via Typst
-├── .github/               # Issue templates, PR template, lint CI
-├── AGENTS.md              # Authoritative agent guide and repository posture
-├── CHANGELOG.md           # SemVer changelog
-├── CITATION.cff           # Citation metadata
-├── CONTRIBUTING.md        # Contribution guide and ADR process
-├── CODE_OF_CONDUCT.md     # Community conduct guidelines
-├── LICENSE                # License information
-├── README.md              # Front door (this file)
-├── SECURITY.md            # Private vulnerability reporting policy
-└── SUPPORT.md             # Community support routes and commercial engagement
-```
 
 This repository conforms to **Tier 2** of the Ravenhelm Repository Structure Template. See [`docs/architecture/repo-structure.md`](docs/architecture/repo-structure.md) for the template and this repo's conformance choices.
 
