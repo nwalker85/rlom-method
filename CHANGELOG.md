@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.4] — 2026-12-11
+
+### Changed
+
+- Republished the manuscript after the narrative and style rewrite that landed in #17 but was never tagged: every chapter edited, `scripts/build-pdf.py` introduced, and both PDF editions rebuilt from that text.
+- `README.md` "Current Release", the PDF links, and the trilogy status line now name v1.0.4; `CITATION.cff` follows.
+
+### Fixed
+
+- Release artifacts now match the tree. The published v1.0.3 assets were 1,193,383 and 1,193,782 bytes, built before the rewrite, and the v1.0.3 tag predated HEAD. v1.0.4 is tagged at HEAD and built from it, so the download and the repository can no longer disagree about the text.
+
 ## [1.0.3] — 2026-10-06
 
 ### Added

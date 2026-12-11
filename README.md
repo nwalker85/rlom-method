@@ -3,7 +3,7 @@
 > **Book I of the Ravenhelm Operations Methodology** (*The Sovereign Engineering Trilogy: RLOM · RDOM · RROM*) - A tiered, receipt-driven operating model for running a software team and agent fleet on Linear; installable by a single PM Operator in a week, scalable across plan tiers as the organization grows, and grounded in twenty-nine numbered principles.
 
 Authored by **[Nathan Walker](https://nwalker.cc)** · Published by **[Ravenhelm LLC](https://ravenhelm.co)**  
-Current Release: **v1.0.3** · [PDF (Light)](RLOM-v1.0.3.pdf) · [PDF (Dark)](RLOM-v1.0.3-dark.pdf) · [Changelog](CHANGELOG.md) · [Principles](docs/_shared/PRINCIPLES.md) · [Start Reading ->](docs/chapters/01-what-this-is.md)
+Current Release: **v1.0.4** · [PDF (Light)](RLOM-v1.0.4.pdf) · [PDF (Dark)](RLOM-v1.0.4-dark.pdf) · [Changelog](CHANGELOG.md) · [Principles](docs/_shared/PRINCIPLES.md) · [Start Reading ->](docs/chapters/01-what-this-is.md)
 
 ---
 
@@ -28,7 +28,7 @@ The **Ravenhelm Linear Operating Method (RLOM)** is the first *dōmbōc* ("what 
    │ Book I: RLOM - Ravenhelm Linear Operating Method (The Work Graph)      │
    │    Governs: The Work Graph, Demand Intake, Validation Gates, Reporting │
    │    Axiom: "Merged != Built != Running; evidence beats assertion."      │
-   │    Status: v1.0.3 · 29 Principles (P-1..P-29)                          │
+   │    Status: v1.0.4 · 29 Principles (P-1..P-29)                          │
    └───────────────────────────────────┬────────────────────────────────────┘
                                        │
                                        ▼ (Issues dispatched to engineering)

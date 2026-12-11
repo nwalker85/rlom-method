@@ -288,7 +288,7 @@ def build_typst_document(edition):
   #set par(justify: false, first-line-indent: 0em, leading: 0.9em)
   *Ravenhelm Linear Operating Method (RLOM)* \\
   Book I of *The Ravenhelm Operations Methodology* (*RLOM · RDOM · RROM*) \\
-  Version 1.0.3 (2026-11-17) \\
+  Version 1.0.4 (2026-12-11) \\
   Authored by {BYLINE}. \\
   {COPYRIGHT} \\
   Published by {IMPRINT}. \\
@@ -508,7 +508,7 @@ def build_typst_document(edition):
   #set par(justify: false, first-line-indent: 0em, leading: 0.95em)
   Ravenhelm Linear Operating Method (RLOM) \\
   Book I of The Ravenhelm Operations Methodology (RLOM · RDOM · RROM) \\
-  Version 1.0.3 (2026-11-17) \\
+  Version 1.0.4 (2026-12-11) \\
   Authored by {BYLINE}. \\
   {COPYRIGHT} \\
   Published by {IMPRINT}. \\
@@ -531,9 +531,9 @@ def main():
             f.write(typ_content)
 
         if edition == "dark":
-            pdf_path = os.path.join(OUTDIR, "RLOM-v1.0.3-dark.pdf")
+            pdf_path = os.path.join(OUTDIR, "RLOM-v1.0.4-dark.pdf")
         else:
-            pdf_path = os.path.join(OUTDIR, "RLOM-v1.0.3.pdf")
+            pdf_path = os.path.join(OUTDIR, "RLOM-v1.0.4.pdf")
 
         cmd = [
             "typst", "compile",
