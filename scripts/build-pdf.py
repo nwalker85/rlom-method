@@ -58,7 +58,13 @@ def markdown_to_typst_via_pandoc(md_path, edition):
         capture_output=True,
         check=True
     )
-    return res.stdout
+    out = res.stdout.replace("#horizontalrule", "#line(length: 100%)")
+    # compat_horizontalrule: pandoc emits #horizontalrule, removed in Typst 0.15
+    out = (typst_out if 'typst_out' in dir() else res.stdout)
+    out = out.replace("#horizontalrule", "#line(length: 100%)")
+    # compat_sect: pandoc maps \cap to the old `sect` symbol; Typst 0.15 uses `inter`
+    out = re.sub(r"(?<=[\s(])sect(?=[\s)])", "inter", out)
+    return out
 
 def build_typst_document(edition):
     """Assembles the complete Typst source code for the requested edition."""
@@ -288,13 +294,14 @@ def build_typst_document(edition):
   #set par(justify: false, first-line-indent: 0em, leading: 0.9em)
   *Ravenhelm Linear Operating Method (RLOM)* \\
   Book I of *The Ravenhelm Operations Methodology* (*RLOM · RDOM · RROM*) \\
-  Version 1.0.4 (2026-12-11) \\
+  Version 1.0.5 (2026-12-11) \\
   Authored by {BYLINE}. \\
   {COPYRIGHT} \\
   Published by {IMPRINT}. \\
   \\
-  Distributed under the *RLOM Community License 1.0*. \\
-  Free to read and implement internally. Verbatim, unmodified copies may be redistributed for non-commercial, personal, or educational purposes. Commercial training, certification, and third-party RLOM services reserved by Ravenhelm LLC. \\
+  Distributed under the *Apache License, Version 2.0*. \
+  Free to read, implement, modify, and redistribute, including commercially, provided LICENSE and NOTICE are preserved. \
+  Certification and training programs, and use of the Ravenhelm marks, are governed separately by TRADEMARK.md. \
   \\
   Inquiries: nate\\@ravenhelm.co · ravenhelm.co \\
   Source repository: github.com/nwalker85/rlom-method \\
@@ -508,11 +515,11 @@ def build_typst_document(edition):
   #set par(justify: false, first-line-indent: 0em, leading: 0.95em)
   Ravenhelm Linear Operating Method (RLOM) \\
   Book I of The Ravenhelm Operations Methodology (RLOM · RDOM · RROM) \\
-  Version 1.0.4 (2026-12-11) \\
+  Version 1.0.5 (2026-12-11) \\
   Authored by {BYLINE}. \\
   {COPYRIGHT} \\
   Published by {IMPRINT}. \\
-  Distributed under the RLOM Community License 1.0. \\
+  Distributed under the Apache License, Version 2.0. See NOTICE and TRADEMARK.md. \\
   Set in Source Serif 4 and IBM Plex Mono. \\
   Typeset using Typst on macOS. \\
   ravenhelm.co · nwalker.cc
@@ -531,9 +538,9 @@ def main():
             f.write(typ_content)
 
         if edition == "dark":
-            pdf_path = os.path.join(OUTDIR, "RLOM-v1.0.4-dark.pdf")
+            pdf_path = os.path.join(OUTDIR, "RLOM-v1.0.5-dark.pdf")
         else:
-            pdf_path = os.path.join(OUTDIR, "RLOM-v1.0.4.pdf")
+            pdf_path = os.path.join(OUTDIR, "RLOM-v1.0.5.pdf")
 
         cmd = [
             "typst", "compile",
