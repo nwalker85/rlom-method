@@ -1,4 +1,4 @@
-<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed material. -->
+<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). See NOTICE and TRADEMARK.md. -->
 <!-- All rights reserved except as granted in LICENSE. Inquiries: nate@ravenhelm.co -->
 
 ## Chapter 14 - The Assessment: Auditing Presence vs. Absence
@@ -49,7 +49,7 @@ Even at an 8/10 self-install, five operational seams require bespoke architectur
 
 **1. Tuning to your exact team topology and seat boundaries.** This book calibrated its baseline to a three-person unit: one Operator, Engineer A, and Engineer B. Your actual floor may be six engineers, two rotating tech leads, a contract security specialist, and an autonomous fleet of coding slices. When two humans share the Operator seat or when contractors work across restricted repositories, `Waiting on Operator` routing, team boundary splits (Chapter 7), and approval authority (P-13) must be partitioned so accountability never blurs into a shared inbox.
 
-**2. Wiring heterogeneous and self-hosted code hosts.** We walked through GitHub primary with a GitLab or Forgejo parallel. In the wild, teams straddle GitHub organizations, legacy Bitbucket instances, private Forgejo hubs, and air-gapped OCI registries where builds happen on merge (`:b<N>`) and deployments propagate asynchronously through Argo CD (`norns-gitops`). Designing the exact webhook receivers, multi-PR sub-issue conventions, and post-deploy smoke hooks that transition `Validation -> Done` without false positives is custom systems engineering.
+**2. Wiring heterogeneous and self-hosted code hosts.** We walked through GitHub primary with a GitLab or Forgejo parallel. In the wild, teams straddle GitHub organizations, legacy Bitbucket instances, private Forgejo hubs, and air-gapped OCI registries where builds happen on merge (`:b<N>`) and deployments propagate asynchronously through Argo CD (`platform-gitops`). Designing the exact webhook receivers, multi-PR sub-issue conventions, and post-deploy smoke hooks that transition `Validation -> Done` without false positives is custom systems engineering.
 
 **3. Translating into your board's executive dialect without maintaining two stacks.** Chapter 13 gave you the three canonical markdown templates. If your CEO, Chief of Staff, or private-equity board demands a specific quarterly portfolio matrix, a financial R&D capitalization report, or an automated slide deck, writing that translation by hand every month violates Principle P-24. The translation layer must be compiled mechanically from Linear's GraphQL API so the Operator writes once and the board gets its exact dialect.
 

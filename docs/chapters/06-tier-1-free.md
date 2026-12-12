@@ -1,4 +1,4 @@
-<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed material. -->
+<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). See NOTICE and TRADEMARK.md. -->
 <!-- All rights reserved except as granted in LICENSE. Inquiries: nate@ravenhelm.co -->
 
 ## Chapter 6 - Tier 1: Linear Free Install
@@ -74,7 +74,7 @@ Now pull the team's real in-flight work out of scattered markdown files, sticky 
 
 Open `Settings -> Integrations -> GitHub` (or GitLab / Forgejo webhook bridge, covered in full in Chapter 12) and connect your active repositories. Configure branch automation so that copying the issue's git branch string (`eng-a/rav-101-token-leeway`) and opening a pull request automatically transitions the issue to `In Review`.
 
-Now check the transition matrix under the integration settings and **rewrite the merge rule**. By default, code host integrations transition issues to `Done` when a pull request merges into the default branch. Change that target state from `Done` to `Validation` (or disable auto-close on merge and enforce manual move to `Validation`). That single dropdown is the hinge of the entire methodology (`P-6`, `P-8`). When Engineer A merges PR #14 on Thursday afternoon, Linear moves `RAV-101` into `Validation` - never `Done`. The ledger records that code hit the branch, while withholding credit until the code runs in the world.
+Now check the transition matrix under the integration settings and **rewrite the merge rule**. By default, code host integrations transition issues to `Done` when a pull request merges into the default branch. Change that target state from `Done` to `Validation` (or disable auto-close on merge and enforce manual move to `Validation`). That single dropdown is the hinge of the entire methodology (`P-6`, `P-8`). When Engineer A merges PR #14 on Thursday afternoon, Linear moves the work item into `Validation` - never `Done`. The ledger records that code hit the branch, while withholding credit until the code runs in the world.
 
 > **Augmentation Surface - Install Verification**
 >

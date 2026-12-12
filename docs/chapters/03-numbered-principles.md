@@ -1,4 +1,4 @@
-<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed material. -->
+<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). See NOTICE and TRADEMARK.md. -->
 <!-- All rights reserved except as granted in LICENSE. Inquiries: nate@ravenhelm.co -->
 
 ## Chapter 3 - The Numbered Principles
@@ -189,7 +189,7 @@ The 29 principles divide into ten operational groups (A through J). Every counte
 
 **Rule.** Every project in `Active` status receives a written status update every seven days without exception; any active project crossing day eight without an update triggers the `Projects Without Recent Updates` alarm view.
 
-**Rationale.** A workspace where 0 of 45 active projects have health set is flying blind into terrain. Weekly updates force truth onto the ledger before a two-day slip quietly compounds into a missed quarter. When nothing moved all week, write *"Zero movement; blocked on `RAV-412`"* in ten seconds and post it. The clock never skips.
+**Rationale.** A workspace where 0 of 45 active projects have health set is flying blind into terrain. Weekly updates force truth onto the ledger before a two-day slip quietly compounds into a missed quarter. When nothing moved all week, write *"Zero movement; blocked on the work item"* in ten seconds and post it. The clock never skips.
 
 **Counter-example.** A core migration project skips updates for four quiet weeks while the lead battles a schema bug; in week five the target date blows past and leadership learns for the first time that the quarter's flagship goal is dead.
 

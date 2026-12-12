@@ -1,9 +1,9 @@
-<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed material. -->
+<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). See NOTICE and TRADEMARK.md. -->
 <!-- All rights reserved except as granted in LICENSE. Inquiries: nate@ravenhelm.co -->
 
 ## Appendix A - The Operations-Team Variant
 
-It is Monday morning on a three-person internal operations and infrastructure team - the group that runs network changes, security access reviews, vendor evaluations, and commercial process automation for the rest of the company. Nothing on the screen came from a roadmap the team authored. Engineer A burned all of Friday rebuilding a firewall rule and a webhook integration that a director asked for verbally in a hallway, with zero ticket, zero rollback plan, and zero post-change verification receipt. Engineer B is three weeks deep into an internal workflow automation nobody chartered because a department manager asked nicely in a Slack DM and saying no felt political. Two VPs each believe their vendor evaluation is next on the bench; neither request is recorded where the other VP can see it. Worse, when an infrastructure change on `odin` or an OPNsense VLAN cutover goes sideways at 2:00 a.m., there is no Request for Change (RFC) linked to an execution playbook and no second witness on the verification output. When every Slack channel and hallway is a front door, there is no front door - and the Operator spends the first two hours of every week doing forensic archaeology just to figure out what the team touched.
+It is Monday morning on a three-person internal operations and infrastructure team - the group that runs network changes, security access reviews, vendor evaluations, and commercial process automation for the rest of the company. Nothing on the screen came from a roadmap the team authored. Engineer A burned all of Friday rebuilding a firewall rule and a webhook integration that a director asked for verbally in a hallway, with zero ticket, zero rollback plan, and zero post-change verification receipt. Engineer B is three weeks deep into an internal workflow automation nobody chartered because a department manager asked nicely in a Slack DM and saying no felt political. Two VPs each believe their vendor evaluation is next on the bench; neither request is recorded where the other VP can see it. Worse, when an infrastructure change on `ops-host` or an OPNsense VLAN cutover goes sideways at 2:00 a.m., there is no Request for Change (RFC) linked to an execution playbook and no second witness on the verification output. When every Slack channel and hallway is a front door, there is no front door - and the Operator spends the first two hours of every week doing forensic archaeology just to figure out what the team touched.
 
 That is the operational crime scene this appendix locks down. Non-software operations - infrastructure engineering, security governance, vendor due diligence, and internal Centers of Excellence (CoEs) - suffer from the exact same failure modes as software delivery, plus an intake tsunami they do not control. They run on the exact same ledger discipline.
 
@@ -36,7 +36,7 @@ The only cure for "every Slack DM is a front door" is a single, low-friction fro
 
 In the Ravenhelm estate and across mature technical operations teams, non-software work falls into five concrete catalog archetypes:
 
-1. **Infrastructure Change / Thor RFC (`type:rfc`):** In Ravenhelm's architecture, **Thor** is the declarative infrastructure change-management contract and **Mjolnir** is the deterministic playbook runner that executes it. Nobody SSHes into `odin`, mutates an OPNsense VLAN rule, or edits a live Docker container by hand. An infrastructure request enters as a structured Thor RFC naming the target host or cluster (`odin`, `hrafngud`, `norns`), the declarative repo diff, the blast radius, the rollback command, and the Mjolnir playbook or GitOps manifest that will execute the change.
+1. **Infrastructure Change / Thor RFC (`type:rfc`):** In Ravenhelm's architecture, **Thor** is the declarative infrastructure change-management contract and **build-tool** is the deterministic playbook runner that executes it. Nobody SSHes into `ops-host`, mutates an OPNsense VLAN rule, or edits a live Docker container by hand. An infrastructure request enters as a structured Thor RFC naming the target host or cluster (`ops-host`, `hub-host`, `prod`), the declarative repo diff, the blast radius, the rollback command, and the build-tool playbook or GitOps manifest that will execute the change.
 2. **Security Incident, Access Elevation, or Audit Gate (`type:security`):** Requests for credential rotation, OpenBao AppRole onboarding, firewall egress openings, or vulnerability remediation. Each template demands the principal identity, least-privilege scope, expiry timestamp, and verification query.
 3. **Vendor Evaluation & Due Diligence (`type:vendor`):** Structured technical and commercial assessments of external SaaS, RPA, or infrastructure vendors against non-negotiable architectural gates (self-hosting capability, SAML/OIDC SSO, full API coverage, RBAC, audit logs, OpenTelemetry export, and TCO math). The deliverable is not code; the deliverable is an evidence-backed decision matrix and signed recommendation.
 4. **Process Automation & Integration Build (`type:automation`):** Internal workflow builds, webhook bridges, database sync pipelines, or scheduled compliance jobs requested by another department.
@@ -46,20 +46,20 @@ Each catalog item maps 1:1 to a Linear Asks form in Slack or the web portal. Whe
 
 > **Augmentation Surface - Intake Classification & Playbook Pre-Flight**
 >
-> Where an agent layer makes this work better: inspecting every inbound Linear Ask the second it lands, matching it to the Service Catalog, flagging missing mandatory fields (such as an RFC missing a rollback command or a vendor evaluation missing SSO documentation links), posting an immediate first-response acknowledgment inside the SLA clock, and - for Thor infrastructure RFCs - running a read-only Mjolnir dry-run (`plan` / `validate`) and attaching the pre-flight output directly to the ticket before the Operator reviews it. Keep the **intake agent** strictly separate from any **execution agent**: classification and pre-flight checking never grant permission to mutate production state.
+> Where an agent layer makes this work better: inspecting every inbound Linear Ask the second it lands, matching it to the Service Catalog, flagging missing mandatory fields (such as an RFC missing a rollback command or a vendor evaluation missing SSO documentation links), posting an immediate first-response acknowledgment inside the SLA clock, and - for Thor infrastructure RFCs - running a read-only build-tool dry-run (`plan` / `validate`) and attaching the pre-flight output directly to the ticket before the Operator reviews it. Keep the **intake agent** strictly separate from any **execution agent**: classification and pre-flight checking never grant permission to mutate production state.
 >
 > What the PM / Operator keeps: the accept-or-reject ruling, charter sign-off, and human authorization to execute (P-13). Tools and agents assemble the dossier and pre-flight receipts; a human clicks the accept button.
 
-### Execution custody: Thor RFCs, Mjolnir Playbooks, and the Second-Witness Gate
+### Execution custody: Thor RFCs, build-tool Playbooks, and the Second-Witness Gate
 
 How do you enforce Principle P-6 (*Validation separates implemented from trusted*) and Principle P-7 (*Evidence beats assertion*) when the deliverable is not a software pull request, but a firewall change, a database backup restore test, a vendor selection, or a commercial operations cutover?
 
 You apply the exact same J3B counterintelligence and sovereign custody law that governs code: **separations exist to make innocence demonstrable, and no actor self-certifies `Done` without an independent witness.**
 
-- **For Infrastructure & Network Operations (Thor -> Mjolnir -> Witness):**
-  1. `In Progress`: The engineer authors the declarative configuration diff or Thor RFC and links the PR or Mjolnir playbook run.
+- **For Infrastructure & Network Operations (Thor -> build-tool -> Witness):**
+  1. `In Progress`: The engineer authors the declarative configuration diff or Thor RFC and links the PR or build-tool playbook run.
   2. `In Review`: A peer reviews the blast radius and rollback command before execution.
-  3. `Validation`: Mjolnir executes the playbook (or Argo CD syncs the manifest). The ticket stops in `Validation`. It **never** closes when the command exits `0`, because shell exit code `0` lies constantly (like a backup script printing `OK` while dumping one database out of eight, or a `sha256` check comparing two empty strings `"" == ""` on a broken restore).
+  3. `Validation`: build-tool executes the playbook (or Argo CD syncs the manifest). The ticket stops in `Validation`. It **never** closes when the command exits `0`, because shell exit code `0` lies constantly (like a backup script printing `OK` while dumping one database out of eight, or a `sha256` check comparing two empty strings `"" == ""` on a broken restore).
   4. `Done`: A **second witness** - either the Operator, a peer engineer on rotation, or an independent verification probe running under a separate read-only identity - queries the live running system from the outside, confirms the state change and reachability, and attaches the terminal or telemetry receipt to the Linear issue. Only then does the issue transition to `Done`.
 - **For Vendor Evaluations & Commercial Operations:**
   1. `In Progress`: The analyst tests the vendor sandbox, pulls public API/SSO documentation, and fills the evaluation scorecard.
@@ -102,7 +102,7 @@ When work originates from thirty different requesters across five departments, s
 
    | Catalog Request Type | Mandatory Fields at Creation | Required `Validation -> Done` Receipt |
    |---|---|---|
-   | **Thor Infrastructure RFC** | Requester, target host/cluster, declarative PR link, blast radius, rollback command | Mjolnir / GitOps run log + independent 2nd-witness reachability output |
+   | **Thor Infrastructure RFC** | Requester, target host/cluster, declarative PR link, blast radius, rollback command | build-tool / GitOps run log + independent 2nd-witness reachability output |
    | **Security / Access Gate** | Requester, principal identity, target resource, least-privilege scope, expiry date | Policy commit SHA + live `auth can-i` or OpenBao token verification |
    | **Vendor Evaluation** | Requester, executive sponsor, problem statement, candidate vendor URLs, budget ceiling | Published evaluation matrix doc (Outline/repo) + signed Accept/Reject ruling |
    | **Automation / Integration** | Requester, sponsor, source/target systems, current manual hours/week, data sensitivity | Merged PR + live production execution receipt + requester acceptance sign-off |
@@ -132,7 +132,7 @@ On Linear Free and Basic, these computed health states live directly on each Pro
 
 > **Where this gets hard**
 >
-> Installing a Linear Asks catalog takes an afternoon; enforcing the boundary when a senior VP bypasses the form, drops a "quick firewall change" or an unvetted vendor contract into an engineer's DM at 4:30 p.m., and demands immediate execution takes institutional spine. If the field matrix is calibrated too loosely, your operations board turns back into a junk drawer of unverified favors; if it is calibrated like a hostile DMV window, departments route around the team and spin up shadow IT. Designing the intake forms, wiring automated Thor/Mjolnir pre-flight checks so the governed path is faster than the backdoor, and establishing the executive air cover that makes the charter gate hold is the hardest part of demand-side operations.
+> Installing a Linear Asks catalog takes an afternoon; enforcing the boundary when a senior VP bypasses the form, drops a "quick firewall change" or an unvetted vendor contract into an engineer's DM at 4:30 p.m., and demands immediate execution takes institutional spine. If the field matrix is calibrated too loosely, your operations board turns back into a junk drawer of unverified favors; if it is calibrated like a hostile DMV window, departments route around the team and spin up shadow IT. Designing the intake forms, wiring automated Thor/build-tool pre-flight checks so the governed path is faster than the backdoor, and establishing the executive air cover that makes the charter gate hold is the hardest part of demand-side operations.
 >
 > Ravenhelm assesses your operating surface and installs the Method tuned to your team, your code host, and your reporting structure. nate@ravenhelm.co
 
@@ -140,7 +140,7 @@ On Linear Free and Basic, these computed health states live directly on each Pro
   structural: pass
   content: pass
   funnel: pass
-  chapter-type-extras: pass - appendix (opt-in variant); grounds non-code ops in Thor RFCs, Mjolnir playbooks, vendor evaluations, second-witness verification, and evidence-gated closure; intake pipeline as ordered list; required-field + receipt matrix as table
+  chapter-type-extras: pass - appendix (opt-in variant); grounds non-code ops in Thor RFCs, build-tool playbooks, vendor evaluations, second-witness verification, and evidence-gated closure; intake pipeline as ordered list; required-field + receipt matrix as table
   word-count: ~2900
   principle-citations: P-1, P-2, P-3, P-5, P-6, P-7, P-9, P-10, P-13, P-16, P-17, P-19, P-20, P-21, P-22, P-24, P-25, P-26, P-27, P-28, P-29
   flagged-principle-gaps: none

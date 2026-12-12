@@ -3,7 +3,7 @@
 > **Book I of the Ravenhelm Operations Methodology** (*The Sovereign Engineering Trilogy: RLOM · RDOM · RROM*) - A tiered, receipt-driven operating model for running a software team and agent fleet on Linear; installable by a single PM Operator in a week, scalable across plan tiers as the organization grows, and grounded in twenty-nine numbered principles.
 
 Authored by **[Nathan Walker](https://nwalker.cc)** · Published by **[Ravenhelm LLC](https://ravenhelm.co)**  
-Current Release: **v1.0.4** · [PDF (Light)](RLOM-v1.0.4.pdf) · [PDF (Dark)](RLOM-v1.0.4-dark.pdf) · [Changelog](CHANGELOG.md) · [Principles](docs/_shared/PRINCIPLES.md) · [Start Reading ->](docs/chapters/01-what-this-is.md)
+Current Release: **v1.0.5** · [PDF (Light)](RLOM-v1.0.5.pdf) · [PDF (Dark)](RLOM-v1.0.5-dark.pdf) · [Changelog](CHANGELOG.md) · [Principles](docs/_shared/PRINCIPLES.md) · [Start Reading ->](docs/chapters/01-what-this-is.md)
 
 ---
 
@@ -113,5 +113,5 @@ Learn more at **[ravenhelm.co](https://ravenhelm.co)**.
 
 - **Author:** [Nathan Walker](https://nwalker.cc)
 - **Publisher:** [Ravenhelm LLC](https://ravenhelm.co)
-- **License:** RLOM Community License 1.0. RLOM is free to read and may be implemented internally by individuals and organizations. Redistribution of modified versions, commercial republication, third-party RLOM services, training, certification, and commercial incorporation require prior written permission from Ravenhelm LLC. See [LICENSE](LICENSE) for complete terms.
+- **License:** Apache License 2.0. RLOM may be read, copied, modified, and redistributed, including commercially, provided [LICENSE](LICENSE) and [NOTICE](NOTICE) are preserved. Certification and training programs, and use of the Ravenhelm names and marks, are governed separately by [TRADEMARK.md](TRADEMARK.md).
 - **Commercial Licensing & Implementation:** [nate@ravenhelm.co](mailto:nate@ravenhelm.co)

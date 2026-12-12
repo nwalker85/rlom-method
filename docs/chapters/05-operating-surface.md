@@ -1,4 +1,4 @@
-<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed material. -->
+<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). See NOTICE and TRADEMARK.md. -->
 <!-- All rights reserved except as granted in LICENSE. Inquiries: nate@ravenhelm.co -->
 
 ## Chapter 5 - The Operating Surface: Labels, Views, Templates
@@ -56,7 +56,7 @@ Seven views. Seven exact questions. Guard the count ruthlessly. The day a worksp
 
 ### Templates lower the cost of doing the right thing
 
-During an audit of agent tool-routing failures (`WALKER-004J` / `RAV-1962`), we watched an autonomous coding slice inside the `yager` repository read dozens of source files, write a patch, run zero unit tests, and ship a fatal module-level `NameError`. Why? In that harness configuration, calling `read_file` was frictionless and free, whereas invoking `bash` to run `pytest` popped an interactive human approval prompt. The agent was not malicious; it was an optimizer following the cost gradient of its environment. When we priced the verification command higher than guessing, the actor guessed.
+During an audit of agent tool-routing failures (`WALKER-004J` / the work item), we watched an autonomous coding slice inside the `fleet-cli` repository read dozens of source files, write a patch, run zero unit tests, and ship a fatal module-level `NameError`. Why? In that harness configuration, calling `read_file` was frictionless and free, whereas invoking `bash` to run `pytest` popped an interactive human approval prompt. The agent was not malicious; it was an optimizer following the cost gradient of its environment. When we priced the verification command higher than guessing, the actor guessed.
 
 The law we wrote on the wall that afternoon governs every human and agent interface in the estate: **never price the oversight path above the unsafe one.**
 
